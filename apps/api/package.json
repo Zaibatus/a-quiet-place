@@ -1,0 +1,38 @@
+{
+  "name": "@aqp/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:prod": "wrangler deploy --env production",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e:local": "vitest run test/e2e"
+  },
+  "dependencies": {
+    "@aqp/shared": "workspace:*",
+    "hono": "^4.7.9",
+    "zod": "^3.24.3",
+    "drizzle-orm": "^0.43.1",
+    "resend": "^4.5.1",
+    "postgres": "^3.4.7",
+    "fflate": "^0.8.2",
+    "linkedom": "^0.18.10",
+    "@mozilla/readability": "^0.5.0",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@aqp/eslint-config": "workspace:*",
+    "wrangler": "^4.14.4",
+    "@cloudflare/workers-types": "^4.20250514.0",
+    "drizzle-kit": "^0.31.1",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.1",
+    "@vitest/coverage-v8": "^3.2.1"
+  }
+}

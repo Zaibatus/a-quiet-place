@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+.turbo/
+coverage/
+*.env
+.env.local
+.env.*.local
+*.epub
+*.png.snap

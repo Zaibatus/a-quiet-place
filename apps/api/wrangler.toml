@@ -1,0 +1,41 @@
+name = "aqp-api"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+COVER_SIDECAR_URL = "https://aqp-cover.fly.dev"
+SENDER_ADDRESS = "kindle@send.aquietplace.app"
+
+[[r2_buckets]]
+binding = "EPUB_BUCKET"
+bucket_name = "aqp-epubs"
+
+[[queues.producers]]
+binding = "PIPELINE_QUEUE"
+queue = "aqp-pipeline"
+
+[[queues.consumers]]
+queue = "aqp-pipeline"
+max_batch_size = 1
+max_batch_timeout = 0
+max_retries = 2
+dead_letter_queue = "aqp-pipeline-dlq"
+
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "PLACEHOLDER_HYPERDRIVE_ID"
+
+[env.staging]
+name = "aqp-api-staging"
+
+[env.staging.vars]
+COVER_SIDECAR_URL = "https://aqp-cover-staging.fly.dev"
+SENDER_ADDRESS = "kindle@send.aquietplace.app"
+
+[env.production]
+name = "aqp-api-prod"
+
+[env.production.vars]
+COVER_SIDECAR_URL = "https://aqp-cover.fly.dev"
+SENDER_ADDRESS = "kindle@send.aquietplace.app"

@@ -1,0 +1,31 @@
+{
+  "name": "@aqp/cover-sidecar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aqp/shared": "workspace:*",
+    "hono": "^4.7.9",
+    "@hono/node-server": "^1.14.1",
+    "sharp": "^0.34.2",
+    "satori": "^0.12.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "zod": "^3.24.3"
+  },
+  "devDependencies": {
+    "@aqp/eslint-config": "workspace:*",
+    "typescript": "^5.8.3",
+    "tsx": "^4.19.4",
+    "vitest": "^3.2.1",
+    "@types/node": "^22.15.17",
+    "@types/react": "^19.1.4"
+  }
+}
